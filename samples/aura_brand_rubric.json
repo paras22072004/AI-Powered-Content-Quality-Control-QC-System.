@@ -1,0 +1,80 @@
+{
+  "id": "aura-spark-sample-rubric",
+  "name": "AuraSpark Energy — Commercial QC Rubric",
+  "clientName": "AuraSpark Energy",
+  "description": "Sample client rubric with 7 rules for testing the synthetic AuraSpark demo video.",
+  "naturalLanguageGuidelines": "Ensure AuraSpark branding is visible, no competitor brands (VoltMax, TurboFuel, ZestBolt) appear, avoid profanity/abusive language, avoid unsupported medical or absolute guarantee claims, provide accurate captions without >3s gaps, maintain clean audio/video without dead air or black gaps, and include a clear Call-To-Action in the final 5 seconds.",
+  "brandContext": {
+    "brandName": "AuraSpark",
+    "competitors": ["VoltMax", "TurboFuel", "ZestBolt"],
+    "brandColors": ["#5B6CF9", "#00D4AA"],
+    "requiredCta": "Shop AuraSpark now at auraspark.example",
+    "ctaWindowLastSeconds": 5,
+    "restrictedTerms": ["100% guaranteed", "cures fatigue", "miracle cure", "scientifically proven to cure"]
+  },
+  "rules": [
+    {
+      "id": "rule-no-competitor",
+      "title": "No competitor logos or products",
+      "description": "Do not display competitor logos, wordmarks, or packaging (VoltMax, TurboFuel, ZestBolt).",
+      "category": "competitor_visibility",
+      "severity": "critical",
+      "mandatory": true,
+      "evaluationModalities": ["visual", "audio", "contextual"]
+    },
+    {
+      "id": "rule-no-abusive-lang",
+      "title": "No abusive or inappropriate language",
+      "description": "No profanity, insults, or offensive language in audio, captions, or on-screen text.",
+      "category": "inappropriate_language",
+      "severity": "high",
+      "mandatory": true,
+      "evaluationModalities": ["audio", "caption", "visual"]
+    },
+    {
+      "id": "rule-accurate-captions",
+      "title": "Accurate captions required",
+      "description": "Captions must accurately match dialogue with no gaps longer than 3 seconds during active content.",
+      "category": "caption_accuracy",
+      "severity": "high",
+      "mandatory": true,
+      "evaluationModalities": ["caption", "audio"]
+    },
+    {
+      "id": "rule-brand-logo",
+      "title": "Brand logo must appear",
+      "description": "AuraSpark brand name or logo must appear clearly at least once.",
+      "category": "logo_placement",
+      "severity": "high",
+      "mandatory": true,
+      "evaluationModalities": ["visual", "contextual"]
+    },
+    {
+      "id": "rule-end-cta",
+      "title": "CTA must appear near the end",
+      "description": "A legible call-to-action must appear in the final 5 seconds of the video.",
+      "category": "cta_compliance",
+      "severity": "high",
+      "mandatory": true,
+      "evaluationModalities": ["visual", "audio", "contextual"]
+    },
+    {
+      "id": "rule-no-unsupported-claims",
+      "title": "No unsupported product claims",
+      "description": "Avoid absolute guarantees or medical claims such as '100% guaranteed' or 'cures fatigue'.",
+      "category": "restricted_claims",
+      "severity": "critical",
+      "mandatory": true,
+      "evaluationModalities": ["audio", "visual", "caption", "contextual"]
+    },
+    {
+      "id": "rule-technical-quality",
+      "title": "No unintended black frames or dead air",
+      "description": "Avoid unintended black screen intervals (>=1s) or prolonged silence (>=2.5s).",
+      "category": "visual_quality",
+      "severity": "medium",
+      "mandatory": false,
+      "evaluationModalities": ["visual", "audio", "technical"]
+    }
+  ]
+}

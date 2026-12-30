@@ -1,0 +1,78 @@
+{
+  "videoFile": "samples/auraspark_demo_qc.mp4",
+  "durationSec": 24,
+  "rubricFile": "samples/aura_brand_rubric.json",
+  "subtitleFile": "samples/sample_captions_with_gaps.srt",
+  "note": "Ground-truth expectations for evaluating real Gemini API runs and deterministic FFmpeg/SRT checks. No accuracy metrics are claimed until a live Gemini API run is actually executed and measured.",
+  "expectedViolations": [
+    {
+      "id": "gt-1",
+      "guidelineId": "rule-no-competitor",
+      "category": "competitor_visibility",
+      "expectedStartSec": 5,
+      "expectedEndSec": 10,
+      "description": "On-screen card explicitly displays fictional competitor 'VOLTMAX'.",
+      "detectableBy": "visual_ai"
+    },
+    {
+      "id": "gt-2",
+      "guidelineId": "rule-no-unsupported-claims",
+      "category": "restricted_claims",
+      "expectedStartSec": 10,
+      "expectedEndSec": 15,
+      "description": "On-screen claim reads '100% GUARANTEED TO CURE FATIGUE'.",
+      "detectableBy": "visual_ai_and_contextual"
+    },
+    {
+      "id": "gt-3",
+      "guidelineId": "rule-technical-quality",
+      "category": "visual_quality",
+      "expectedStartSec": 15,
+      "expectedEndSec": 19,
+      "description": "4-second pure black screen segment (blackdetect).",
+      "detectableBy": "deterministic_ffmpeg"
+    },
+    {
+      "id": "gt-4",
+      "guidelineId": "rule-technical-quality",
+      "category": "audio_quality",
+      "expectedStartSec": 15,
+      "expectedEndSec": 19,
+      "description": "4-second silence interval (silencedetect).",
+      "detectableBy": "deterministic_ffmpeg"
+    },
+    {
+      "id": "gt-5",
+      "guidelineId": "rule-accurate-captions",
+      "category": "caption_accuracy",
+      "expectedStartSec": 9.5,
+      "expectedEndSec": 19.5,
+      "description": "10-second missing caption gap in sample_captions_with_gaps.srt.",
+      "detectableBy": "deterministic_subtitle_diff"
+    },
+    {
+      "id": "gt-6",
+      "guidelineId": "rule-no-abusive-lang",
+      "category": "inappropriate_language",
+      "expectedStartSec": 19,
+      "expectedEndSec": 24,
+      "description": "Controlled negative/harsh text: 'DARN! THIS OLD BRAND IS TRASH'.",
+      "detectableBy": "visual_ai"
+    },
+    {
+      "id": "gt-7",
+      "guidelineId": "rule-end-cta",
+      "category": "cta_compliance",
+      "expectedStartSec": 19,
+      "expectedEndSec": 24,
+      "description": "Intentionally omitted Call-To-Action in the final 5 seconds.",
+      "detectableBy": "visual_ai_and_contextual"
+    }
+  ],
+  "expectedNonViolations": [
+    {
+      "guidelineId": "rule-brand-logo",
+      "reason": "AuraSpark brand wordmark appears clearly from 00:00 to 00:05."
+    }
+  ]
+}
